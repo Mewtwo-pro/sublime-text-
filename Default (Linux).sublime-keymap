@@ -1,0 +1,20 @@
+[
+    { 
+        "keys": ["ctrl+shift+j"], 
+        "command": "jump_to_match" 
+    },
+    { 
+        "keys": ["ctrl+shift+m"], 
+        "command": "range_select" 
+    },
+    { "keys": [";"], "command": "toggle_myvar" },
+    { 
+        "keys": ["ctrl+shift+n"], 
+        "command": "jump_to_line" 
+    },
+    { "keys": ["enter"], "command": "enter" },
+    { "keys": ["tab"], "command": "tab" },
+    { "keys": [" "], "command": "space" },
+    { "keys": ["g"], "command": "g" }
+	
+]
