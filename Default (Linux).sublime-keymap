@@ -1,0 +1,36 @@
+[
+    {
+        "keys": ["ctrl+shift+j"], 
+        "command": "jump_to_match" 
+    },
+    { 
+        "keys": ["ctrl+shift+m"], 
+        "command": "range_select" 
+    },
+    { "keys": [";"], "command": "toggle_myvar" },
+    { 
+        "keys": ["ctrl+shift+n"], 
+        "command": "jump_to_line" 
+    },
+    { "keys": ["enter"], "command": "enter" },
+    { "keys": ["tab"], "command": "tab" },
+    { "keys": [" "], "command": "space" },
+    { "keys": ["g"], "command": "g" },
+    { "keys": ["q"], "command": "q" },
+    { "keys": ["w"], "command": "w" },
+    { "keys": ["r"], "command": "r" },
+    { "keys": ["e"], "command": "e" },
+    { "keys": ["z"], "command": "z" },
+    { "keys": ["x"], "command": "x" },
+    { "keys": ["c"], "command": "c" },
+    { "keys": ["a"], "command": "a" },
+    { "keys": ["d"], "command": "d" },
+    { "keys": ["f"], "command": "f" },
+    { "keys": ["i"], "command": "i" },
+    { "keys": ["t"], "command": "t" },
+    { "keys": ["v"], "command": "v" },
+    { "keys": ["m"], "command": "m" },
+    { "keys": ["n"], "command": "n" },
+    { "keys": ["b"], "command": "b" },
+    { "keys": ["s"], "command": "s" }	
+]
