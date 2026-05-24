@@ -1,0 +1,14 @@
+{
+	"font_size": 17,
+	"color_scheme": "GitHub Light High Contrast.sublime-color-scheme",
+	"dark_color_scheme": "Monokai.sublime-color-scheme",
+	"light_color_scheme": "Breakers.sublime-color-scheme",
+	"font_face": "JetBrainsMono Nerd Font",
+	"ignored_packages":
+	[
+		"Vintage",
+	],
+	"git_gutter": false,
+	"index_files": true,
+	"line_numbers": false,
+}
