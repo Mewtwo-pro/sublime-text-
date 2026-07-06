@@ -1,0 +1,51 @@
+[{
+    "keys": ["`"],
+    "command": "github"
+},
+    { 
+        "keys": ["f7"], 
+        "command": "send_terminal" 
+    }
+   ,
+    { 
+        "keys": ["f1"], 
+        "command": "dired" 
+    }
+   ,
+    { "keys": [";"], "command": "toggle_myvar" },
+    { 
+        "keys": ["ctrl+shift+n"], 
+        "command": "jump_to_line" 
+    },
+        { "keys": ["enter"], "command": "enter" },
+    { "keys": ["tab"], "command": "tab" },
+    { "keys": [" "], "command": "space" },
+    { "keys": ["backspace"], "command": "back" },
+    { "keys": ["g"], "command": "g" },
+    { "keys": ["q"], "command": "q" },
+    { "keys": ["w"], "command": "w" },
+    { "keys": ["r"], "command": "r" },
+    { "keys": ["e"], "command": "e" },
+    { "keys": ["z"], "command": "z" },
+    { "keys": ["x"], "command": "x" },
+    { "keys": ["c"], "command": "c" },
+    { "keys": ["a"], "command": "a" },
+    { "keys": ["d"], "command": "d" },
+    { "keys": ["f"], "command": "f" },
+    { "keys": ["i"], "command": "i" },
+    { "keys": ["t"], "command": "t" },
+    { "keys": ["v"], "command": "v" },
+    { "keys": ["m"], "command": "m" },
+    { "keys": ["n"], "command": "n" },
+    { "keys": ["b"], "command": "b" },
+    { "keys": ["b"], "command": "b" },
+    { "keys": ["l"], "command": "l" },
+    { "keys": ["k"], "command": "k" },
+    { "keys": ["j"], "command": "j" },
+    { "keys": ["h"], "command": "h" },
+    { "keys": ["y"], "command": "y" },
+        { "keys": ["p"], "command": "p" },
+    { "keys": ["o"], "command": "o" },
+        { "keys": ["u"], "command": "u" },
+    { "keys": ["s"], "command": "s" }	
+]
