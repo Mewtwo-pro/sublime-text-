@@ -10,7 +10,7 @@ import json
 myvar = 1  # variable global
 current_path = "."
 buscar_mode = 1
-viewport = 1
+viewport = None
 sub_char = 0
 select_mode = 0
 context_input = "git init"
@@ -22,6 +22,49 @@ saved_line = 1
 startLinesel= 1
 endLinesel = 2
 
+class CmdTerminusCommand(sublime_plugin.TextCommand):
+    def run(self, edit):
+        global myvar, viewport
+        window = self.view.window()
+        viewport = self.view.window().active_view()
+        myvar = 2
+        if not window:
+            return
+        # 2. Obtener la ruta del archivo actual de forma segura
+        view = window.active_view()
+        if view and view.file_name():
+            start_dir = os.path.dirname(view.file_name())
+        else:
+            # Si el archivo no está guardado, usa la carpeta del proyecto 
+            # o el directorio raíz del usuario
+            folders = window.folders()
+            start_dir = folders[0] if folders else os.path.expanduser("~")
+
+        print(f"[CmdTerminus] Ejecutando en: {start_dir}")
+        self.view.window().run_command(
+            "terminus_open",
+            {
+                "panel_name": "Terminus",
+                "cwd": start_dir
+            }
+        )
+        comando_remote= """
+        g++ animbody.cpp -o programa -lsfml-graphics -lsfml-window -lsfml-system > salida.txt 2>&1
+
+        if [ $? -eq 0 ]; then
+            ./programa
+        else
+            echo "---------  ERROR en salida.txt --------------"
+        fi
+        """        
+        sublime.set_timeout(lambda: window.run_command(
+            "terminus_send_string",
+            {
+                "string": f"{comando_remote}\n"
+            }
+        ), 300) # Subí a 300ms porque 100ms a veces se queda corto si la PC va lenta
+        
+        update_status(self.view)        
 class SublimePinPickerCommand(sublime_plugin.WindowCommand):
     def run(self):
         # 1. Guardamos la vista (archivo) actual
@@ -2243,8 +2286,7 @@ class KCommand(sublime_plugin.TextCommand):
 
 class LCommand(sublime_plugin.TextCommand):        
     def run(self, edit):
-        global myvar
-        global sub_char
+        global myvar, sub_char , viewport
         if myvar == 0:
             for region in self.view.sel():    
                 pos = region.end()
@@ -2268,7 +2310,11 @@ class LCommand(sublime_plugin.TextCommand):
                 pos = region.end()
                 self.view.insert(edit,pos,"1")
         elif myvar == 2 :
-            self.view.run_command("unindent")
+            if viewport:
+                sublime.set_timeout(
+                    lambda:self.view.window().focus_view(viewport),100
+                )
+            myvar = 1
         
         update_status(self.view)    
 
@@ -2292,8 +2338,7 @@ class YCommand(sublime_plugin.TextCommand):
 
 class HCommand(sublime_plugin.TextCommand):        
     def run(self, edit):
-        global myvar
-        global sub_char
+        global myvar, viewport , sub_char
         if myvar == 0:
             for region in self.view.sel():    
                 pos = region.end()
@@ -2306,10 +2351,16 @@ class HCommand(sublime_plugin.TextCommand):
             self.view.run_command("move", {"by": "characters", "forward": False, "extend": False})
             myvar = 0    
         elif myvar == 1:        
-            myvar = 0
-            self.view.run_command("seleccionar_por_letras")
+            self.view.window().run_command("cmd_terminus")
+            #self.view.run_command("seleccionar_por_letras")
         elif myvar == 2:        
-            self.view.run_command("expand_selection", {"to": "scope"})
+            #self.view.run_command("expand_selection", {"to": "scope"})
+            if viewport:
+                sublime.set_timeout(
+                    lambda:self.view.window().focus_view(viewport),100
+                )
+                myvar = 1
+            print("return viewport")
         update_status(self.view)    
 
 class SpaceCommand(sublime_plugin.TextCommand):
