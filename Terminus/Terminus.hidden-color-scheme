@@ -1,0 +1,29 @@
+{
+    "name": "Terminus",
+    "variables": {
+        "background": "#1d2022",
+        "foreground": "#ebdbb2",
+        "selection_foreground": "#ebdbb2",
+        "selection": "#DBDBDB",
+        "black": "#000000",
+        "red": "#fb4934",
+        "green": "#b8bb26",
+        "brown": "#fabd2f",
+        "blue": "#83a598",
+        "magenta": "#b16286",
+        "cyan": "#8ec07c",
+        "white": "#928374",
+        "light_black": "color(#928374 l(+ 15%))",
+        "light_red": "color(#fb4934 l(+ 15%))",
+        "light_green": "color(#b8bb26 l(+ 15%))",
+        "light_brown": "color(#fabd2f l(+ 15%))",
+        "light_blue": "color(#83a598 l(+ 15%))",
+        "light_magenta": "color(#b16286 l(+ 15%))",
+        "light_cyan": "color(#8ec07c l(+ 15%))",
+        "light_white": "#ffffff",
+        "caret": "#ebdbb2"
+    },
+    "globals": {
+        "background": "#1d2021"
+    }
+}
