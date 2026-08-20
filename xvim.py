@@ -143,10 +143,7 @@ class GitExplorerCommand(sublime_plugin.WindowCommand):
     # 2. Si existe el repo, mostrar opciones principales
     self.opciones = [
         ["Ver ramas de Git", "Muestra todas las ramas locales y remotas"],
-        [
-            "Ver commits de la rama actual",
-            "Muestra el historial de la rama en curso",
-        ],
+        ["Ver commits de la rama actual","Muestra el historial de la rama en curso",],
         ["git add files" , " select file"],
         ["new commit" , "crea nuevo commit"],
         ["new rama" , "crea nueva rama"],
@@ -300,8 +297,6 @@ class GitExplorerCommand(sublime_plugin.WindowCommand):
       )
     except subprocess.CalledProcessError as e:
       sublime.error_message(f"Error al obtener los commits:\n{e.stderr}")
-
-    
   def on_select_branch(self, index):
     if index == -1:
       return
@@ -792,7 +787,7 @@ class GitExplorerCommand(sublime_plugin.WindowCommand):
                     check=True,
                 )
                 sublime.message_dialog(
-                    "commit creado "
+                        "commit creado :)"
                 )
                 self.input_view.window().run_command("hide_panel", {"cancel": True})
             except Exception as e:
@@ -823,7 +818,6 @@ class CenterCursorHorizontalOnlyCommand(sublime_plugin.TextCommand):
     self.view.set_viewport_position((new_x, new_y))
 
 class SelectBetweenCharsCommand(sublime_plugin.TextCommand):
-
   def run(self, edit):
     self.view.window().show_input_panel(
         "Buscar (ej: ab): ", "", self.on_done, self.on_change, None
