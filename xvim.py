@@ -7,6 +7,7 @@ import shutil
 import subprocess
 import json
 import sys
+# esta es una version de peruanito
 myvar = 1  # variable global
 current_path = "."
 buscar_mode = 1
